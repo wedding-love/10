@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f2ece3" />
   <title>Владимир and Ксения — 19.06.2027</title>
 
-  <!-- Шрифты: Cormorant Garamond (имена и дата) + Mrs Saint Delafield (тонкий курсив and) -->
+  <!-- Единый шрифт Cormorant Garamond + тонкий курсив Mrs Saint Delafield для "and" -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -21,12 +21,19 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+    html {
+      scroll-behavior: smooth;
       background-color: #ebe4da;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: transparent;
       font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #1f1d1b;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -59,22 +66,24 @@
       opacity: 1;
     }
 
-    /* ================= ЕДИНЫЙ ЭКРАН ================= */
+    /* ================= ПЕРВЫЙ ЭКРАН ================= */
     .screen {
       position: relative;
       z-index: 3;
       width: 100%;
       height: 100vh;
-      height: 100dvh;
+      height: 100svh;
+      min-height: 520px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding-top: calc(clamp(20px, 5vh, 56px) + env(safe-area-inset-top, 0px));
-      padding-bottom: calc(clamp(20px, 5vh, 56px) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(clamp(18px, 4.5vh, 48px) + env(safe-area-inset-bottom, 0px));
       padding-left: max(18px, env(safe-area-inset-left, 0px));
       padding-right: max(18px, env(safe-area-inset-right, 0px));
+      perspective: 1200px;
     }
 
     /* ================= БЛОК ИМЁН ================= */
@@ -83,10 +92,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #1f1d1b;
-      user-select: none;
-      margin-bottom: clamp(28px, 6vh, 64px);
       width: 100%;
+      margin: auto 0;
+      user-select: none;
     }
 
     .name-word {
@@ -94,11 +102,42 @@
       justify-content: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(46px, min(13.5vw, 14.5vh), 128px);
-      line-height: 1.02;
-      letter-spacing: 0.1em;
+      font-size: clamp(44px, min(13.2vw, 14vh), 126px);
+      line-height: 1.04;
       text-transform: uppercase;
       color: #1f1d1b;
+      letter-spacing: 0.28em; /* Стартовый широкий трекинг стягивается в 0.1em */
+      transition: letter-spacing 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+      padding-left: 0.28em; /* Компенсация правого отступа трекинга */
+    }
+
+    .loaded .name-word {
+      letter-spacing: 0.1em;
+      padding-left: 0.1em;
+    }
+
+    /* 3D-буквы, раскрывающиеся от центра */
+    .name-word .letter-wrap {
+      display: inline-block;
+      perspective: 700px;
+      overflow: visible;
+    }
+
+    .name-word .letter {
+      display: inline-block;
+      opacity: 0;
+      transform-origin: center bottom;
+      transform: translateY(38%) rotateX(-88deg) scale(0.86);
+      transition:
+        opacity 0.9s ease,
+        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .loaded .name-word .letter {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
     }
 
     /* ================= СТРОКА "and" С ТОНКИМИ ЛИНИЯМИ ================= */
@@ -107,8 +146,8 @@
       align-items: center;
       justify-content: center;
       width: min(86vw, 650px);
-      margin-top: clamp(2px, 0.8vh, 10px);
-      margin-bottom: clamp(4px, 1vh, 12px);
+      margin-top: clamp(0px, 0.4vh, 8px);
+      margin-bottom: clamp(2px, 0.8vh, 10px);
       gap: clamp(2px, 0.6vw, 10px);
     }
 
@@ -122,68 +161,286 @@
     .swash path {
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.15;
+      stroke-width: 1.1;
       stroke-linecap: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
+    }
+
+    .loaded .swash path {
+      stroke-dashoffset: 0;
+    }
+
+    .swash--right path {
+      transition-delay: 0.62s;
+    }
+
+    /* Раскрытие "and" через маску */
+    .and-mask {
+      display: inline-block;
+      overflow: hidden;
+      padding: 0.12em 0.1em 0.02em;
+      margin: -0.12em -0.1em -0.02em;
     }
 
     .and-text {
+      display: inline-block;
       font-family: 'Mrs Saint Delafield', cursive;
       font-weight: 400;
-      font-size: clamp(58px, min(15vw, 16vh), 148px);
+      font-size: clamp(56px, min(14.8vw, 15.8vh), 146px);
       line-height: 0.72;
       color: #1f1d1b;
-      padding: 0 0.08em;
-      transform: translateY(-0.06em);
+      transform: translateY(115%) rotate(-6deg);
+      transform-origin: center bottom;
+      opacity: 0;
+      transition:
+        transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.32s,
+        opacity 0.8s ease 0.32s;
     }
 
-    /* ================= ДАТА: 19.06.2027 ================= */
+    .loaded .and-text {
+      transform: translateY(-0.06em) rotate(0deg);
+      opacity: 1;
+    }
+
+    /* ================= ДАТА: 19.06.2027 (3D-ТАБЛО ОТ ЦЕНТРА) ================= */
     .date-display {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
       font-size: clamp(22px, min(5.4vw, 5.8vh), 46px);
-      letter-spacing: 0.12em;
       color: #1f1d1b;
-      margin-bottom: clamp(28px, 5.5vh, 56px);
+      letter-spacing: 0.12em;
+      margin-top: clamp(26px, 5.5vh, 52px);
+      margin-bottom: clamp(22px, 4.8vh, 46px);
+      perspective: 600px;
     }
 
-    /* ================= КНОПКА МУЗЫКИ ================= */
+    .date-char-wrap {
+      display: inline-block;
+      perspective: 500px;
+    }
+
+    .date-char {
+      display: inline-block;
+      opacity: 0;
+      transform-origin: center center;
+      transform: rotateX(95deg) translateZ(18px);
+      transition:
+        opacity 0.75s ease,
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .loaded .date-char {
+      opacity: 1;
+      transform: rotateX(0deg) translateZ(0);
+    }
+
+    /* ================= КНОПКА МУЗЫКИ С ПРОРИСОВКОЙ РАМКИ ================= */
     .music-btn {
+      position: relative;
       appearance: none;
-      background: rgba(255, 251, 245, 0.18);
-      border: 1px solid rgba(31, 29, 27, 0.65);
+      background: transparent;
+      border: none;
       color: #1f1d1b;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 500;
-      font-size: clamp(14px, 1.9vw, 18px);
-      letter-spacing: 0.08em;
-      padding: clamp(9px, 1.5vh, 14px) clamp(24px, 4.5vw, 44px);
+      font-size: clamp(15px, 1.9vw, 19px);
+      letter-spacing: 0.14em;
+      padding: clamp(10px, 1.5vh, 14px) clamp(28px, 4.8vw, 46px);
       cursor: pointer;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      transition: background 0.3s ease, border-color 0.3s ease;
+      overflow: visible;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
     .music-btn:hover {
-      background: rgba(255, 251, 245, 0.36);
-      border-color: #1f1d1b;
+      background: rgba(31, 29, 27, 0.06);
     }
 
     .music-btn:active {
       transform: scale(0.98);
     }
 
-    .music-btn.playing {
-      background: rgba(255, 251, 245, 0.42);
-      border-color: #1f1d1b;
+    /* SVG-рамка, которая прорисовывается по периметру */
+    .btn-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .btn-frame rect {
+      x: 0.5px;
+      y: 0.5px;
+      width: calc(100% - 1px);
+      height: calc(100% - 1px);
+      fill: none;
+      stroke: #1f1d1b;
+      stroke-width: 1.1;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+    }
+
+    .loaded .btn-frame rect {
+      stroke-dashoffset: 0;
+    }
+
+    .music-btn.playing .btn-frame rect {
+      stroke-width: 1.45;
+    }
+
+    /* Текст кнопки раскрывается из центра по буквам */
+    .btn-label {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .btn-char {
+      display: inline-block;
+      opacity: 0;
+      transform: scaleY(0) translateY(6px);
+      transform-origin: center center;
+      transition:
+        opacity 0.5s ease,
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .loaded .btn-char {
+      opacity: 1;
+      transform: scaleY(1) translateY(0);
+    }
+
+    /* ================= «ЛИСТАЙТЕ ВНИЗ» И ТОНКАЯ СТРЕЛОЧКА ================= */
+    .scroll-down {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #1f1d1b;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .scroll-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(14px, 1.6vw, 17px);
+      letter-spacing: 0.16em;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.9s ease 1.15s, transform 0.9s ease 1.15s;
+    }
+
+    .loaded .scroll-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-arrow {
+      width: 22px;
+      height: 44px;
+      overflow: visible;
+      color: #1f1d1b;
+    }
+
+    .scroll-arrow line,
+    .scroll-arrow polyline {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.05;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s;
+    }
+
+    .loaded .scroll-arrow line,
+    .loaded .scroll-arrow polyline {
+      stroke-dashoffset: 0;
+    }
+
+    .scroll-arrow-wrap {
+      display: inline-flex;
+      animation: thinArrowFloat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes thinArrowFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(5px);
+      }
+    }
+
+    /* ================= ВТОРОЙ ЭКРАН (ДЛЯ ПРОКРУТКИ ВНИЗ) ================= */
+    .next-screen {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .next-card {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: clamp(28px, 6vw, 48px) clamp(22px, 5vw, 42px);
+      background: rgba(255, 251, 245, 0.24);
+      border: 1px solid rgba(31, 29, 27, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .next-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .next-card p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(17px, 2.4vw, 22px);
+      line-height: 1.75;
+      letter-spacing: 0.08em;
+      color: #1f1d1b;
+    }
+
+    .next-date {
+      margin-top: 18px;
+      font-size: clamp(20px, 3vw, 28px);
+      letter-spacing: 0.16em;
+      font-weight: 500;
+      color: #1f1d1b;
     }
 
     /* ================= АДАПТАЦИЯ ================= */
     @media (max-width: 600px) {
       .name-word {
-        font-size: clamp(40px, 13vw, 78px);
+        font-size: clamp(38px, 12.6vw, 76px);
       }
       .and-text {
-        font-size: clamp(54px, 14.5vw, 88px);
+        font-size: clamp(52px, 14.2vw, 86px);
       }
       .date-display {
         font-size: clamp(20px, 5.8vw, 34px);
@@ -192,8 +449,7 @@
 
     @media (max-width: 360px) {
       .name-word {
-        font-size: clamp(32px, 11.2vw, 46px);
-        letter-spacing: 0.07em;
+        font-size: clamp(30px, 10.8vw, 44px);
       }
       .and-text {
         font-size: clamp(42px, 12vw, 56px);
@@ -201,26 +457,46 @@
       .date-display {
         font-size: 18px;
       }
+      .music-btn {
+        font-size: 14px;
+        padding: 8px 20px;
+      }
     }
 
     /* Альбомная ориентация телефонов */
-    @media (max-height: 520px) and (orientation: landscape) {
+    @media (max-height: 540px) and (orientation: landscape) {
+      .screen {
+        min-height: 340px;
+        justify-content: space-between;
+      }
       .names-block {
-        margin-bottom: 12px;
+        margin-top: auto;
       }
       .name-word {
-        font-size: clamp(28px, min(8vw, 14vh), 56px);
+        font-size: clamp(26px, min(7.5vw, 13.5vh), 52px);
       }
       .and-text {
-        font-size: clamp(38px, min(10.5vw, 19vh), 74px);
+        font-size: clamp(34px, min(9.5vw, 17vh), 68px);
       }
       .date-display {
-        font-size: clamp(16px, 5vh, 26px);
-        margin-bottom: 14px;
+        font-size: clamp(16px, 4.8vh, 24px);
+        margin-top: 8px;
+        margin-bottom: 10px;
       }
       .music-btn {
         padding: 6px 22px;
         font-size: 13px;
+      }
+      .scroll-arrow {
+        width: 16px;
+        height: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -234,34 +510,58 @@
     </video>
   </div>
 
-  <!-- Единый экран -->
+  <!-- Первый экран -->
   <main class="screen">
     <div class="names-block" aria-label="Владимир и Ксения">
-      <div class="name-word">ВЛАДИМИР</div>
+      <div class="name-word" id="firstName" data-word="ВЛАДИМИР"></div>
 
       <div class="and-row" aria-hidden="true">
         <svg class="swash swash--left" viewBox="0 0 220 24" preserveAspectRatio="none">
-          <path d="M 2 14 C 60 10, 135 11, 218 15" />
+          <path d="M 218 14 C 140 10, 65 11, 2 15" />
         </svg>
-        <span class="and-text">and</span>
+        <span class="and-mask">
+          <span class="and-text">and</span>
+        </span>
         <svg class="swash swash--right" viewBox="0 0 220 24" preserveAspectRatio="none">
-          <path d="M 2 15 C 85 11, 160 10, 218 14" />
+          <path d="M 2 14 C 80 10, 155 11, 218 15" />
         </svg>
       </div>
 
-      <div class="name-word">КСЕНИЯ</div>
+      <div class="name-word" id="secondName" data-word="КСЕНИЯ"></div>
     </div>
 
-    <div class="date-display" aria-label="19 июня 2027">
-      19.06.2027
-    </div>
+    <!-- Дата 19.06.2027 -->
+    <div class="date-display" id="dateDisplay" data-date="19.06.2027" aria-label="19 июня 2027"></div>
 
+    <!-- Кнопка музыки с прорисовкой рамки -->
     <button type="button" class="music-btn" id="musicBtn" aria-pressed="false">
-      Включить музыку
+      <svg class="btn-frame" aria-hidden="true">
+        <rect rx="0" ry="0"></rect>
+      </svg>
+      <span class="btn-label" id="btnLabel" data-text="Включить музыку">Включить музыку</span>
     </button>
+
+    <!-- Листайте вниз и тонкая стрелочка -->
+    <a href="#next" class="scroll-down" aria-label="Листайте вниз">
+      <span class="scroll-text">Листайте вниз</span>
+      <span class="scroll-arrow-wrap">
+        <svg class="scroll-arrow" viewBox="0 0 22 44" aria-hidden="true">
+          <line x1="11" y1="1" x2="11" y2="38"></line>
+          <polyline points="4 31, 11 39, 18 31"></polyline>
+        </svg>
+      </span>
+    </a>
   </main>
 
-  <!-- Ваш аудиофайл (положите рядом music.mp3) -->
+  <!-- Второй экран (открывается при прокрутке вниз) -->
+  <section class="next-screen" id="next">
+    <div class="next-card" id="nextCard">
+      <p>С радостью приглашаем вас разделить с нами самый тёплый день</p>
+      <div class="next-date">19.06.2027</div>
+    </div>
+  </section>
+
+  <!-- Аудиофайл: положите рядом music.mp3 -->
   <audio id="bgAudio" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
@@ -312,7 +612,85 @@
         }, 900);
       }
 
-      /* ================= 2. КНОПКА «ВКЛЮЧИТЬ МУЗЫКУ» ================= */
+      /* ================= 2. 3D-АНИМАЦИЯ ИМЁН ОТ ЦЕНТРА К КРАЯМ ================= */
+      const animateWordFromCenter = (elementId, baseDelay, step) => {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.getAttribute('data-word') || '';
+        const chars = [...text];
+        const center = (chars.length - 1) / 2;
+
+        chars.forEach((ch, i) => {
+          const wrap = document.createElement('span');
+          wrap.className = 'letter-wrap';
+
+          const span = document.createElement('span');
+          span.className = 'letter';
+          span.textContent = ch;
+
+          // Дистанция от центра определяет задержку: сначала центр, потом края
+          const dist = Math.abs(i - center);
+          const delay = baseDelay + dist * step;
+          span.style.transitionDelay = `${delay.toFixed(2)}s`;
+
+          wrap.appendChild(span);
+          el.appendChild(wrap);
+        });
+      };
+
+      animateWordFromCenter('firstName', 0.15, 0.065);
+      animateWordFromCenter('secondName', 0.28, 0.065);
+
+      /* ================= 3. 3D-ТАБЛО ДАТЫ ОТ ЦЕНТРА ================= */
+      const dateEl = document.getElementById('dateDisplay');
+      const dateStr = dateEl.getAttribute('data-date') || '19.06.2027';
+      const dateChars = [...dateStr];
+      const dateCenter = (dateChars.length - 1) / 2;
+
+      dateChars.forEach((ch, i) => {
+        const wrap = document.createElement('span');
+        wrap.className = 'date-char-wrap';
+
+        const span = document.createElement('span');
+        span.className = 'date-char';
+        span.textContent = ch;
+
+        const dist = Math.abs(i - dateCenter);
+        const delay = 0.65 + dist * 0.045;
+        span.style.transitionDelay = `${delay.toFixed(2)}s`;
+
+        wrap.appendChild(span);
+        dateEl.appendChild(wrap);
+      });
+
+      /* ================= 4. РАСКРЫТИЕ ТЕКСТА КНОПКИ ИЗ ЦЕНТРА ================= */
+      const btnLabel = document.getElementById('btnLabel');
+      const renderButtonText = (text, baseDelay = 0.95) => {
+        btnLabel.innerHTML = '';
+        const chars = [...text];
+        const center = (chars.length - 1) / 2;
+
+        chars.forEach((ch, i) => {
+          if (ch === ' ') {
+            const space = document.createElement('span');
+            space.innerHTML = '&nbsp;';
+            space.className = 'btn-char';
+            space.style.transitionDelay = `${baseDelay}s`;
+            btnLabel.appendChild(space);
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'btn-char';
+          span.textContent = ch;
+          const dist = Math.abs(i - center);
+          const delay = baseDelay + dist * 0.025;
+          span.style.transitionDelay = `${delay.toFixed(2)}s`;
+          btnLabel.appendChild(span);
+        });
+      };
+      renderButtonText('Включить музыку', 0.95);
+
+      /* ================= 5. МУЗЫКАЛЬНЫЙ ПЛЕЕР ================= */
       const musicBtn = document.getElementById('musicBtn');
       const audio = document.getElementById('bgAudio');
 
@@ -372,8 +750,8 @@
         if (!isPlaying) {
           isPlaying = true;
           musicBtn.classList.add('playing');
-          musicBtn.textContent = 'Выключить музыку';
           musicBtn.setAttribute('aria-pressed', 'true');
+          renderButtonText('Выключить музыку', 0);
 
           const playPromise = audio.play();
           if (playPromise !== undefined) {
@@ -388,8 +766,8 @@
           audio.pause();
           stopSynthFallback();
           musicBtn.classList.remove('playing');
-          musicBtn.textContent = 'Включить музыку';
           musicBtn.setAttribute('aria-pressed', 'false');
+          renderButtonText('Включить музыку', 0);
         }
       };
 
@@ -398,6 +776,22 @@
       audio.addEventListener('error', () => {
         if (isPlaying) startSynthFallback();
       }, { once: true });
+
+      /* ================= 6. ПОЯВЛЕНИЕ ВТОРОГО ЭКРАНА ================= */
+      const nextCard = document.getElementById('nextCard');
+      if ('IntersectionObserver' in window && nextCard) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              nextCard.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(nextCard);
+      } else if (nextCard) {
+        nextCard.classList.add('visible');
+      }
     });
   </script>
 </body>
