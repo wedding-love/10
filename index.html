@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,7 +7,7 @@
   <title>Красной нитью связаны</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat+Brush&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-paper: #f4f3ee;
@@ -26,13 +27,13 @@
       width: 100%;
       height: 100%;
       background-color: var(--bg-paper);
-      font-family: 'Oswald', sans-serif;
+      font-family: 'Bebas Neue', sans-serif;
       color: var(--ink);
       overflow: hidden;
       user-select: none;
     }
 
-    /* Текстура бумаги на фоне */
+    /* Текстура бумаги */
     body::before {
       content: "";
       position: fixed;
@@ -58,7 +59,7 @@
 
     .poster {
       position: relative;
-      width: min(100vw, calc(94dvh * 0.59), 480px);
+      width: min(100vw, calc(94dvh * 0.5921), 480px);
       aspect-ratio: 9 / 15.2;
       max-height: 96dvh;
       background: var(--bg-paper);
@@ -86,7 +87,7 @@
     /* ================= ЗАГОЛОВОК ================= */
     .header {
       position: absolute;
-      top: 5.6%;
+      top: 5.2%;
       left: 0;
       width: 100%;
       text-align: center;
@@ -97,9 +98,9 @@
     }
 
     .subtitle {
-      font-size: clamp(11px, 2.9vw, 15px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-size: clamp(12px, 3.2vw, 16px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
       color: var(--red);
       text-transform: uppercase;
       line-height: 1;
@@ -108,16 +109,18 @@
       animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
 
+    /* Шрифт "СВЯЗАНЫ" — маркерный/кистевой Caveat Brush */
     .title {
-      margin-top: 1%;
-      font-size: clamp(28px, 8.8vw, 46px);
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      margin-top: 0.4%;
+      font-family: 'Caveat Brush', cursive;
+      font-size: clamp(38px, 11.2vw, 58px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
       color: var(--ink);
       text-transform: uppercase;
-      line-height: 1.05;
+      line-height: 0.95;
       display: inline-flex;
-      gap: 0.06em;
+      gap: 0.02em;
       filter: url(#rough-brush);
       opacity: 0;
       transform: scale(0.9);
@@ -129,14 +132,17 @@
       transform-origin: bottom center;
     }
 
-    .title span:nth-child(odd) { transform: rotate(-1.5deg) translateY(-1px); }
-    .title span:nth-child(even) { transform: rotate(1.8deg) translateY(1px); }
-    .title span:nth-child(3) { transform: rotate(-2.5deg) translateY(1px); }
-    .title span:nth-child(5) { transform: rotate(2.2deg) translateY(-1px); }
+    .title span:nth-child(1) { transform: rotate(-3deg) translateY(1px); }
+    .title span:nth-child(2) { transform: rotate(2deg) translateY(-1px); }
+    .title span:nth-child(3) { transform: rotate(-2deg) translateY(2px); }
+    .title span:nth-child(4) { transform: rotate(2.5deg) translateY(-1px); }
+    .title span:nth-child(5) { transform: rotate(-1.5deg) translateY(1px); }
+    .title span:nth-child(6) { transform: rotate(2deg) translateY(-2px); }
+    .title span:nth-child(7) { transform: rotate(-2.5deg) translateY(1px); }
 
-    /* Бант под заголовком */
+    /* Бант */
     .bow-wrap {
-      margin-top: 0.6%;
+      margin-top: 0.5%;
       width: clamp(44px, 12vw, 62px);
       height: auto;
       opacity: 0;
@@ -162,7 +168,7 @@
       animation: drawStroke 0.9s ease-out 0.85s forwards;
     }
 
-    /* ================= КРАСНАЯ НИТЬ ================= */
+    /* ================= КРАСНАЯ НИТЬ (РОВНАЯ) ================= */
     .string-svg {
       position: absolute;
       inset: 0;
@@ -173,27 +179,40 @@
       overflow: visible;
     }
 
+    /* Основная ровная нить, проходящая через центры карточек */
     .thread-base {
       fill: none;
       stroke: var(--red);
-      stroke-width: 7.5;
+      stroke-width: 11;
       stroke-linecap: round;
       stroke-linejoin: round;
-      filter: drop-shadow(0 2px 3px rgba(164, 37, 28, 0.22));
+      filter: drop-shadow(0 2px 2px rgba(164, 37, 28, 0.16));
       stroke-dasharray: 1000;
       stroke-dashoffset: 1000;
-      animation: drawThread 2.1s cubic-bezier(0.25, 0.8, 0.25, 1) 1.45s forwards;
+      animation: drawThread 2s cubic-bezier(0.25, 0.8, 0.25, 1) 1.3s forwards;
     }
 
+    /* Нижняя плавная дуга */
+    .thread-sweep {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 10.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 2px 2px rgba(164, 37, 28, 0.16));
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawThread 1.2s ease-out 2.2s forwards;
+    }
+
+    /* Аккуратные короткие штрихи-акценты */
     .thread-accent {
       fill: none;
       stroke: var(--red);
-      stroke-width: 9;
+      stroke-width: 11;
       stroke-linecap: round;
-      stroke-linejoin: round;
       stroke-dasharray: 1000;
       stroke-dashoffset: 1000;
-      animation: drawThread 0.8s ease-out 2.6s forwards;
+      animation: drawThread 0.45s ease-out 2.7s forwards;
     }
 
     /* ================= ПОЛАРОИДЫ ================= */
@@ -211,7 +230,6 @@
       cursor: pointer;
     }
 
-    /* Расположение и наклоны как на референсе */
     .slot-1 { left: 5.5%;  top: 30.5%; width: 21.5%; transform: rotate(-3.5deg); z-index: 3; }
     .slot-2 { left: 35.8%; top: 31.8%; width: 22.5%; transform: rotate(2.8deg);  z-index: 4; }
     .slot-3 { left: 68.2%; top: 27.5%; width: 22.5%; transform: rotate(4.8deg);  z-index: 5; }
@@ -247,7 +265,7 @@
     .polaroid-frame {
       width: 100%;
       height: 100%;
-      background: #171615; /* чёрная заглушка, если фото не загрузилось */
+      background: #171615;
       overflow: hidden;
       position: relative;
     }
@@ -261,7 +279,6 @@
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
     }
 
-    /* Увеличение карточки при клике / тапе */
     .polaroid-slot.is-active {
       z-index: 30 !important;
     }
@@ -292,26 +309,19 @@
     }
 
     .footer-text {
-      font-size: clamp(12px, 3.3vw, 17px);
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(14px, 3.8vw, 19px);
+      font-weight: 400;
+      letter-spacing: 0.05em;
       color: var(--red);
       text-transform: uppercase;
       line-height: 1.1;
     }
 
     /* ================= АНИМАЦИИ ================= */
-    @keyframes fadeDown {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes titleIn {
-      to { opacity: 1; transform: scale(1); }
-    }
+    @keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes titleIn { to { opacity: 1; transform: scale(1); } }
 
     @keyframes bowPop {
       0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
@@ -319,50 +329,23 @@
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
-    @keyframes drawStroke {
-      to { stroke-dashoffset: 0; }
-    }
-
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
     @keyframes drawThread {
       0% { stroke-dashoffset: 1000; }
       100% { stroke-dashoffset: 0; }
     }
 
     @keyframes cardDrop {
-      0% {
-        opacity: 0;
-        transform: translateY(42px) scale(0.84);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(-5px) scale(1.03);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(42px) scale(0.84); }
+      70% { opacity: 1; transform: translateY(-5px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes float1 {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(-0.8deg); }
-    }
-    @keyframes float2 {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(0.9deg); }
-    }
-    @keyframes float3 {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-4.5px) rotate(-0.7deg); }
-    }
-    @keyframes float4 {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(0.8deg); }
-    }
-    @keyframes float5 {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-5.5px) rotate(-0.9deg); }
-    }
+    @keyframes float1 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-0.8deg); } }
+    @keyframes float2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(0.9deg); } }
+    @keyframes float3 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4.5px) rotate(-0.7deg); } }
+    @keyframes float4 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(0.8deg); } }
+    @keyframes float5 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5.5px) rotate(-0.9deg); } }
   </style>
 </head>
 <body>
@@ -371,8 +354,8 @@
   <svg class="svg-defs" aria-hidden="true">
     <defs>
       <filter id="rough-brush" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="3" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.06 0.12" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -380,29 +363,29 @@
   <div class="scene">
     <main class="poster" id="poster">
 
-      <!-- Красная нить -->
-      <svg class="string-svg" viewBox="0 0 1000 1690" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Ровная красная нить (viewBox точно 900x1520 = 9:15.2) -->
+      <svg class="string-svg" viewBox="0 0 900 1520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <!-- Основная ровная нить через центры всех 5 карточек -->
         <path class="thread-base" pathLength="1000"
-          d="M -20 630
-             C 15 632, 40 628, 85 630
-             C 140 635, 205 680, 275 678
-             C 305 677, 330 676, 355 680
-             C 430 688, 515 635, 590 632
-             C 620 631, 650 638, 678 645
-             C 720 650, 790 590, 830 505
-             C 850 460, 900 440, 945 430
-             C 975 424, 965 475, 935 498
-             C 895 526, 810 680, 765 755
-             C 745 790, 795 825, 760 870
-             C 700 945, 610 890, 510 935
-             C 465 955, 430 965, 395 975
-             C 340 990, 255 1120, 235 1165
-             C 215 1210, 330 1295, 520 1315
-             C 720 1335, 865 1320, 975 1310" />
+          d="M -20 570
+             L 146 585
+             L 423 610
+             L 715 545
+             L 556 883
+             L 178 963" />
+
+        <!-- Плавная нижняя дуга -->
+        <path class="thread-sweep" pathLength="1000"
+          d="M 195 1090
+             C 400 1275, 640 1320, 895 1312" />
+
+        <!-- Аккуратные короткие штрихи (слева от 4-го фото) -->
         <path class="thread-accent" pathLength="1000"
-          d="M 25 1020 C 48 995, 68 975, 88 965
-             M 62 1045 C 78 1030, 90 1020, 98 1012
-             M 920 442 C 942 430, 962 435, 972 452" />
+          d="M 52 890 L 95 915 M 68 955 L 108 944" />
+
+        <!-- Аккуратный штрих вверху справа у 3-го фото -->
+        <path class="thread-accent" pathLength="1000"
+          d="M 832 418 L 878 400 M 852 438 L 882 426" />
       </svg>
 
       <!-- Заголовок -->
@@ -477,7 +460,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       const slots = document.querySelectorAll('.polaroid-slot');
 
-      // Клик / тап по фото: увеличение и вывод на передний план
       slots.forEach((slot) => {
         slot.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -491,12 +473,10 @@
         });
       });
 
-      // Клик по фону — вернуть карточки в исходное положение
       document.getElementById('poster').addEventListener('click', () => {
         slots.forEach(s => s.classList.remove('is-active'));
       });
 
-      // Сброс при повороте/изменении размера экрана
       window.addEventListener('resize', () => {
         slots.forEach(s => s.classList.remove('is-active'));
       });
