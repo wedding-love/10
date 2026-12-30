@@ -1,402 +1,642 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Приглашение на 1 годик — Еве</title>
-  
-  <!-- Подключение шрифтов с поддержкой кириллицы -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8e2d9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Владимир & Ксения — 20.12.2026</title>
+
+  <!-- Шрифты Google: Montserrat + каллиграфический Mrs Saint Delafield -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Montserrat+Alternates:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
+    /* ================= БАЗОВЫЙ СБРОС ================= */
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      width: 100%;
-      min-height: 100dvh;
-      background-color: #f3c9d6;
-      font-family: 'Montserrat Alternates', sans-serif;
-      overflow-x: hidden;
+    html {
+      scroll-behavior: smooth;
+      background-color: #e8e2d9;
+      font-size: 16px;
     }
 
     body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* Основной контейнер приглашения */
-    .invitation-card {
-      position: relative;
-      width: 100%;
-      max-width: 480px;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #4a443e;
+      background-color: #e8e2d9;
+      overflow-x: hidden;
+      min-height: 100vh;
       min-height: 100dvh;
-      background: linear-gradient(180deg, #fce6ee 0%, #fbe1ea 55%, #f9dce7 100%);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      box-shadow: 0 20px 60px rgba(196, 128, 149, 0.35);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    /* Для планшетов и ПК — фиксируем красивую пропорцию 9:16 по центру */
-    @media (min-width: 520px) and (min-height: 700px) {
-      .invitation-card {
-        min-height: auto;
-        height: min(92dvh, 880px);
-        aspect-ratio: 9 / 16;
-        border-radius: 28px;
-      }
-    }
-
-    /* Текстура бумаги (легкий шум) */
-    .paper-texture {
-      position: absolute;
+    /* ================= ФИКСИРОВАННЫЙ ВИДЕОФОН ================= */
+    .video-background {
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: -2;
+      overflow: hidden;
+      background: linear-gradient(135deg, #efeae2 0%, #dfd7cb 100%);
       pointer-events: none;
-      opacity: 0.045;
-      z-index: 10;
-      mix-blend-mode: multiply;
     }
 
-    /* Декоративные цветы */
-    .flower {
+    .video-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: brightness(1.03) contrast(0.97);
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .video-background video.loaded {
+      opacity: 1;
+    }
+
+    /* Мягкое светлое перекрытие для читаемости текста */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(
+        circle at center,
+        rgba(255, 252, 247, 0.22) 0%,
+        rgba(235, 226, 214, 0.42) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* ================= ПЕРВЫЙ ЭКРАН (HERO) ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding-top: calc(clamp(24px, 6vh, 64px) + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(clamp(20px, 5vh, 52px) + env(safe-area-inset-bottom, 0px));
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      overflow: hidden;
+    }
+
+    /* Дата сверху */
+    .date {
+      font-size: clamp(14px, min(2vw, 2.8vh), 22px);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: #5c554e;
+      opacity: 0;
+      transform: translateY(-18px);
+      filter: blur(5px);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .loaded .date {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Центральный блок с монограммой и именами */
+    .center-block {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      flex: 1 1 auto;
+      margin: 10px 0;
+    }
+
+    /* Каллиграфическая монограмма V & K */
+    .monogram {
+      font-family: 'Mrs Saint Delafield', cursive;
+      font-size: clamp(170px, min(44vw, 62vh), 470px);
+      line-height: 0.7;
+      color: #1c1815;
+      letter-spacing: -0.04em;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(0.84) rotate(-4deg);
+      transition: opacity 1.5s ease 0.15s,
+                  transform 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+                  filter 1.5s ease 0.15s;
+      will-change: transform, opacity;
+    }
+
+    .loaded .monogram {
+      opacity: 0.92;
+      filter: blur(0);
+      transform: scale(1) rotate(-4deg);
+    }
+
+    /* Имена поверх монограммы */
+    .names {
       position: absolute;
       z-index: 2;
-      pointer-events: none;
-      filter: drop-shadow(0 2px 4px rgba(230, 175, 193, 0.18));
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: clamp(4px, 1vw, 14px);
+      font-size: clamp(11.5px, min(2.35vw, 3.6vh), 28px);
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      color: #3f3934;
+      white-space: nowrap;
+      text-shadow: 0 0 18px rgba(245, 240, 232, 0.96),
+                   0 0 8px rgba(245, 240, 232, 0.92),
+                   0 1px 2px rgba(245, 240, 232, 0.8);
+      will-change: transform;
     }
 
-    .flower-1 {
-      left: 0.5%;
-      top: 4.5%;
-      width: 21%;
-      transform: rotate(-12deg);
+    .names .word {
+      display: inline-flex;
+      padding: 4px 2px;
     }
 
-    .flower-2 {
-      right: 7.5%;
-      top: 6%;
-      width: 19%;
-      transform: rotate(18deg);
+    .names .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+      filter: blur(4px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .flower-3 {
-      left: 8.5%;
-      top: 66%;
-      width: 19%;
-      transform: rotate(14deg);
+    .loaded .names .letter {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
 
-    .flower-4 {
-      right: 7%;
-      top: 65.5%;
-      width: 19%;
-      transform: rotate(-16deg);
+    .names .amp {
+      font-weight: 300;
+      color: #655c53;
+      display: inline-block;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s,
+                  transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s;
     }
 
-    .flower-5 {
-      left: 44%;
-      bottom: 4%;
-      width: 18%;
-      transform: rotate(8deg);
-      z-index: 1; /* Уходит под волны, как на оригинале */
+    .loaded .names .amp {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    /* Центральный овал */
-    .oval-wrapper {
-      position: relative;
+    /* Нижний блок «Листайте вниз» */
+    .scroll-down {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #756c63;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.1s ease 0.85s, transform 1.1s ease 0.85s, color 0.3s ease;
+      cursor: pointer;
       z-index: 3;
-      width: 95%;
-      margin-top: 11.5%;
-      filter: drop-shadow(0 6px 18px rgba(235, 185, 200, 0.28));
+      padding: 8px 16px;
     }
 
-    .oval-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
+    .scroll-down:hover {
+      color: #3f3934;
     }
 
-    /* Нижние волны */
-    .waves-wrapper {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      z-index: 4;
-      pointer-events: none;
+    .loaded .scroll-down {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .waves-svg {
-      display: block;
-      width: 100%;
-      height: auto;
+    .scroll-down span {
+      font-size: clamp(10.5px, min(1.2vw, 1.8vh), 14px);
+      letter-spacing: 0.09em;
+      font-weight: 400;
     }
 
-    /* Адаптация для очень вытянутых экранов (9:19.5 и выше) */
-    @media (max-aspect-ratio: 9/17) {
-      .oval-wrapper {
-        margin-top: 13.5%;
+    .chevrons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chevrons svg {
+      width: clamp(15px, 2vw, 19px);
+      height: clamp(15px, 2vw, 19px);
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+      animation: bounceChevron 1.8s infinite ease-in-out;
+    }
+
+    .chevrons svg:nth-child(2) {
+      margin-top: -9px;
+      animation-delay: 0.22s;
+    }
+
+    @keyframes bounceChevron {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
       }
-      .flower-3, .flower-4 {
-        top: auto;
-        bottom: 18%;
+      50% {
+        transform: translateY(5px);
+        opacity: 1;
+      }
+    }
+
+    /* ================= ВТОРОЙ ЭКРАН (ПРИГЛАШЕНИЕ) ================= */
+    .invitation {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: calc(clamp(24px, 5vh, 60px) + env(safe-area-inset-top, 0px)) 18px
+               calc(clamp(24px, 5vh, 60px) + env(safe-area-inset-bottom, 0px));
+      background: rgba(242, 236, 228, 0.28);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .invitation-card {
+      width: 100%;
+      max-width: 580px;
+      padding: clamp(28px, 6vw, 56px) clamp(20px, 5vw, 44px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 252, 247, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 4px;
+      box-shadow: 0 18px 45px rgba(60, 50, 40, 0.07);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invitation-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-card h2 {
+      font-family: 'Mrs Saint Delafield', cursive;
+      font-size: clamp(46px, 9vw, 92px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #1f1b18;
+      margin-bottom: clamp(10px, 2vh, 18px);
+    }
+
+    .invitation-card p {
+      font-size: clamp(13px, 1.8vw, 15.5px);
+      line-height: 1.85;
+      letter-spacing: 0.07em;
+      color: #4a443e;
+      font-weight: 400;
+    }
+
+    .invitation-date {
+      margin-top: clamp(18px, 3vh, 28px);
+      font-size: clamp(16px, 2.4vw, 21px);
+      letter-spacing: 0.2em;
+      color: #2f2a26;
+      font-weight: 400;
+    }
+
+    /* ================= АДАПТИВНЫЕ МЕДИАЗАПРОСЫ ================= */
+
+    /* Планшеты и вертикальные экраны средней ширины */
+    @media (max-width: 900px) {
+      .monogram {
+        font-size: clamp(180px, min(52vw, 58vh), 380px);
+      }
+      .names {
+        font-size: clamp(12px, min(2.8vw, 3.6vh), 22px);
+        letter-spacing: 0.11em;
+      }
+    }
+
+    /* Смартфоны вертикально */
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: calc(clamp(20px, 5vh, 42px) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(clamp(16px, 4vh, 34px) + env(safe-area-inset-bottom, 0px));
+      }
+
+      .monogram {
+        font-size: clamp(170px, min(60vw, 50vh), 310px);
+      }
+
+      .names {
+        font-size: clamp(11px, 3.55vw, 19px);
+        letter-spacing: 0.085em;
+        gap: 4px;
+      }
+    }
+
+    /* Очень узкие смартфоны (320px - 375px) */
+    @media (max-width: 380px) {
+      .monogram {
+        font-size: clamp(150px, 56vw, 230px);
+      }
+
+      .names {
+        font-size: clamp(10.2px, 3.4vw, 14px);
+        letter-spacing: 0.06em;
+        gap: 3px;
+      }
+
+      .scroll-down span {
+        font-size: 10px;
+      }
+    }
+
+    /* Альбомная ориентация телефонов (низкий экран) */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .hero {
+        min-height: 320px;
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .date {
+        font-size: 13px;
+      }
+
+      .monogram {
+        font-size: clamp(120px, 42vh, 210px);
+      }
+
+      .names {
+        font-size: clamp(11px, 4.2vh, 18px);
+        letter-spacing: 0.1em;
+      }
+
+      .scroll-down {
+        gap: 3px;
+        padding: 2px 12px;
+      }
+
+      .scroll-down span {
+        font-size: 10px;
+      }
+
+      .chevrons svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .chevrons svg:nth-child(2) {
+        margin-top: -7px;
+      }
+    }
+
+    /* Альбомная ориентация планшетов / невысокие окна десктопа */
+    @media (max-height: 650px) and (min-width: 601px) {
+      .monogram {
+        font-size: clamp(160px, min(38vw, 56vh), 300px);
+      }
+      .names {
+        font-size: clamp(14px, min(2.1vw, 3.8vh), 23px);
+      }
+    }
+
+    /* Устройства с мышью: плавный параллакс */
+    @media (hover: hover) and (pointer: fine) {
+      .monogram,
+      .names {
+        transition: opacity 1.5s ease 0.15s,
+                    transform 0.25s ease-out,
+                    filter 1.5s ease 0.15s;
+      }
+    }
+
+    /* Уважение настроек доступности (отключение анимаций) */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="invitation-card" id="card">
-    
-    <!-- Цветок 1 (верхний левый) -->
-    <svg class="flower flower-1" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g fill="#fdfbfb">
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(0)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(72)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(144)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(216)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(288)" />
-      </g>
-      <circle cx="0" cy="0" r="19" fill="#f6d17b" />
-    </svg>
+  <!-- Фиксированный видеофон -->
+  <div class="video-background">
+    <video id="bgVideo" autoplay loop muted playsinline webkit-playsinline preload="auto">
+      <source src="6e0952abc155ccedc9cc3f91d186ee2a.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-overlay"></div>
 
-    <!-- Цветок 2 (верхний правый) -->
-    <svg class="flower flower-2" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g fill="#fdfbfb">
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(15)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(87)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(159)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(231)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(303)" />
-      </g>
-      <circle cx="0" cy="0" r="19" fill="#f6d17b" />
-    </svg>
+  <!-- Первый экран -->
+  <section class="hero" id="top">
+    <div class="date">20.12.2026</div>
 
-    <!-- Цветок 3 (нижний левый) -->
-    <svg class="flower flower-3" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g fill="#fdfbfb">
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(-8)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(64)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(136)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(208)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(280)" />
-      </g>
-      <circle cx="0" cy="0" r="19" fill="#f6d17b" />
-    </svg>
+    <div class="center-block" id="parallaxBlock">
+      <!-- Каллиграфическая монограмма -->
+      <div class="monogram" id="monogram">V&amp;K</div>
 
-    <!-- Цветок 4 (нижний правый) -->
-    <svg class="flower flower-4" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g fill="#fdfbfb">
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(10)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(82)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(154)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(226)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(298)" />
-      </g>
-      <circle cx="0" cy="0" r="19" fill="#f6d17b" />
-    </svg>
-
-    <!-- Цветок 5 (внизу по центру, частично за волнами) -->
-    <svg class="flower flower-5" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g fill="#fdfbfb">
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(0)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(72)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(144)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(216)" />
-        <ellipse cx="0" cy="-46" rx="25" ry="42" transform="rotate(288)" />
-      </g>
-      <circle cx="0" cy="0" r="19" fill="#f6d17b" />
-    </svg>
-
-    <!-- Центральный белый овал с текстом и солнцем -->
-    <div class="oval-wrapper">
-      <svg class="oval-svg" viewBox="0 0 880 1020" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Дуга для изогнутого текста -->
-          <path id="text-arc" d="M 145 255 A 410 410 0 0 1 735 255" />
-        </defs>
-
-        <!-- Белая основа овала -->
-        <ellipse cx="440" cy="510" rx="432" ry="496" fill="#ffffff" />
-
-        <!-- Волнистая (фестончатая) рамка (генерируется через JS) -->
-        <path id="scallop-border" fill="none" stroke="#f5cd82" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
-
-        <!-- Изогнутый текст сверху -->
-        <text font-family="'Montserrat Alternates', sans-serif" font-size="44" font-weight="300" fill="#686868" letter-spacing="4.5">
-          <textPath href="#text-arc" startOffset="50%" text-anchor="middle">С ДНЁМ РОЖДЕНИЯ!</textPath>
-        </text>
-
-        <!-- Солнышко (спираль + лучи, генерируется через JS) -->
-        <g id="sun-group"></g>
-
-        <!-- Главный текст: Еве 1 годик -->
-        <text x="440" y="635" text-anchor="middle" font-family="'Comfortaa', cursive" font-weight="700" fill="#ea689a">
-          <tspan font-size="65">Еве </tspan>
-          <tspan font-size="95" dy="-6">1</tspan>
-          <tspan font-size="65" dy="6"> годик</tspan>
-        </text>
-
-        <!-- Дата -->
-        <text x="440" y="760" text-anchor="middle" font-family="'Montserrat Alternates', sans-serif" font-weight="300" font-size="54" fill="#686868" letter-spacing="1.5">
-          7 августа 2026
-        </text>
-
-        <!-- Время -->
-        <text x="440" y="845" text-anchor="middle" font-family="'Montserrat Alternates', sans-serif" font-weight="300" font-size="58" fill="#686868" letter-spacing="4">
-          15 00
-        </text>
-      </svg>
+      <!-- Имена -->
+      <h1 class="names" id="names" aria-label="Владимир и Ксения">
+        <span class="word" data-word="ВЛАДИМИР"></span>
+        <span class="amp">&amp;</span>
+        <span class="word" data-word="КСЕНИЯ"></span>
+      </h1>
     </div>
 
-    <!-- Нижние волнистые слои -->
-    <div class="waves-wrapper">
-      <svg class="waves-svg" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <!-- Нижняя желтая заливка -->
-        <path d="M -30,155 C 85,155 120,82 230,82 C 350,82 330,220 465,220 C 600,220 585,112 705,112 C 810,112 820,190 930,190 L 930,340 L -30,340 Z" fill="#faee9e" />
+    <a href="#invitation" class="scroll-down" aria-label="Листайте вниз">
+      <span>Листайте вниз</span>
+      <div class="chevrons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 12 16 19 9"></polyline></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 12 16 19 9"></polyline></svg>
+      </div>
+    </a>
+  </section>
 
-        <!-- Нижняя розовая волна -->
-        <path d="M -30,155 C 85,155 120,82 230,82 C 350,82 330,220 465,220 C 600,220 585,112 705,112 C 810,112 820,190 930,190" 
-              fill="none" stroke="#f2b3c7" stroke-width="26" stroke-linecap="round" />
-
-        <!-- Средняя белая полоса -->
-        <path d="M -30,117 C 85,117 120,44 230,44 C 350,44 330,182 465,182 C 600,182 585,74 705,74 C 810,74 820,152 930,152" 
-              fill="none" stroke="#ffffff" stroke-width="42" stroke-linecap="round" />
-
-        <!-- Верхняя розовая волна -->
-        <path d="M -30,78 C 85,78 120,8 230,8 C 350,8 330,144 465,144 C 600,144 585,38 705,38 C 810,38 820,114 930,114" 
-              fill="none" stroke="#f2b3c7" stroke-width="26" stroke-linecap="round" />
-      </svg>
+  <!-- Второй экран (открывается при прокрутке) -->
+  <section class="invitation" id="invitation">
+    <div class="invitation-card" id="invitationCard">
+      <h2>Владимир &amp; Ксения</h2>
+      <p>
+        С радостью приглашаем вас разделить с нами<br />
+        самый тёплый и важный день нашей жизни
+      </p>
+      <div class="invitation-date">20 · 12 · 2026</div>
     </div>
-
-    <!-- Текстура бумаги поверх всего -->
-    <svg class="paper-texture" xmlns="http://www.w3.org/2000/svg">
-      <filter id="noiseFilter">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-    </svg>
-
-  </main>
+  </section>
 
   <script>
-    /**
-     * 1. Генерация фестончатой (волнистой) рамки внутри овала
-     */
-    function buildScallopBorder() {
-      const cx = 440;
-      const cy = 510;
-      const rx = 382;
-      const ry = 446;
-      const lobes = 46; // Количество волн по периметру
-      const amplitude = 13.5; // Глубина волны
-      const steps = 720;
-
-      let pathData = '';
-
-      for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * Math.PI * 2;
-        // Плавная волна от 0 до 1
-        const wave = 0.5 - 0.5 * Math.cos(lobes * t);
-        const currRx = rx + amplitude * wave;
-        const currRy = ry + amplitude * wave;
-
-        const x = cx + currRx * Math.cos(t);
-        const y = cy + currRy * Math.sin(t);
-
-        pathData += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-      }
-
-      pathData += 'Z';
-      document.getElementById('scallop-border').setAttribute('d', pathData);
-    }
-
-    /**
-     * 2. Генерация солнышка (спираль + лучи)
-     */
-    function buildSun() {
-      const sunGroup = document.getElementById('sun-group');
-      const cx = 440;
-      const cy = 362;
-      const yellow = '#f5c96b';
-
-      // Спираль в центре
-      const turns = 1.65;
-      const spiralSteps = 90;
-      let spiralD = '';
-
-      for (let i = 0; i <= spiralSteps; i++) {
-        const p = i / spiralSteps;
-        const angle = p * turns * Math.PI * 2 - 0.5;
-        const r = 5 + p * 42;
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        spiralD += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-      }
-
-      const spiralPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      spiralPath.setAttribute('d', spiralD);
-      spiralPath.setAttribute('fill', 'none');
-      spiralPath.setAttribute('stroke', yellow);
-      spiralPath.setAttribute('stroke-width', '16');
-      spiralPath.setAttribute('stroke-linecap', 'round');
-      spiralPath.setAttribute('stroke-linejoin', 'round');
-      sunGroup.appendChild(spiralPath);
-
-      // Лучи вокруг спирали (слегка неравномерные для "рисованного" эффекта)
-      const raysCount = 13;
-      const rayData = [
-        { inner: 70, outer: 102, offset: 0 },
-        { inner: 74, outer: 96, offset: 0.06 },
-        { inner: 68, outer: 108, offset: -0.05 },
-        { inner: 72, outer: 100, offset: 0.08 },
-        { inner: 76, outer: 98, offset: -0.04 },
-        { inner: 70, outer: 105, offset: 0.05 },
-        { inner: 74, outer: 102, offset: -0.07 },
-        { inner: 69, outer: 99, offset: 0.03 },
-        { inner: 73, outer: 106, offset: -0.06 },
-        { inner: 75, outer: 97, offset: 0.04 },
-        { inner: 70, outer: 104, offset: -0.03 },
-        { inner: 74, outer: 101, offset: 0.07 },
-        { inner: 72, outer: 98, offset: -0.05 }
-      ];
-
-      rayData.forEach((ray, idx) => {
-        const angle = (idx / raysCount) * Math.PI * 2 + ray.offset;
-        const x1 = cx + ray.inner * Math.cos(angle);
-        const y1 = cy + ray.inner * Math.sin(angle);
-        const x2 = cx + ray.outer * Math.cos(angle);
-        const y2 = cy + ray.outer * Math.sin(angle);
-
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', x1.toFixed(1));
-        line.setAttribute('y1', y1.toFixed(1));
-        line.setAttribute('x2', x2.toFixed(1));
-        line.setAttribute('y2', y2.toFixed(1));
-        line.setAttribute('stroke', yellow);
-        line.setAttribute('stroke-width', '11');
-        line.setAttribute('stroke-linecap', 'round');
-        sunGroup.appendChild(line);
-      });
-    }
-
-    // Запуск генерации после загрузки DOM
     document.addEventListener('DOMContentLoaded', () => {
-      buildScallopBorder();
-      buildSun();
+      const video = document.getElementById('bgVideo');
+      const body = document.body;
+
+      /* ================= 1. ЗАПУСК ВИДЕО И ПОЯВЛЕНИЕ ЭКРАНА ================= */
+      const revealPage = () => {
+        video.classList.add('loaded');
+        body.classList.add('loaded');
+      };
+
+      const tryPlayVideo = () => {
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Если браузер заблокировал автозапуск (например, iOS в режиме энергосбережения),
+            // запускаем видео при первом касании/клике пользователя
+            const unlockVideo = () => {
+              video.play().catch(() => {});
+              document.removeEventListener('touchstart', unlockVideo);
+              document.removeEventListener('click', unlockVideo);
+            };
+            document.addEventListener('touchstart', unlockVideo, { passive: true });
+            document.addEventListener('click', unlockVideo, { passive: true });
+          });
+        }
+      };
+
+      if (video.readyState >= 2) {
+        setTimeout(() => {
+          revealPage();
+          tryPlayVideo();
+        }, 80);
+      } else {
+        video.addEventListener('loadeddata', () => {
+          setTimeout(() => {
+            revealPage();
+            tryPlayVideo();
+          }, 80);
+        }, { once: true });
+
+        // Страховка, если видео грузится медленно или недоступно
+        setTimeout(() => {
+          revealPage();
+          tryPlayVideo();
+        }, 1000);
+      }
+
+      /* ================= 2. АНИМАЦИЯ БУКВ ИМЁН ================= */
+      const words = document.querySelectorAll('.word');
+      let totalDelay = 0.35;
+
+      words.forEach((wordEl, index) => {
+        const text = wordEl.getAttribute('data-word') || '';
+        if (index > 0) totalDelay += 0.12;
+
+        [...text].forEach((char) => {
+          const span = document.createElement('span');
+          span.className = 'letter';
+          span.textContent = char;
+          span.style.transitionDelay = `${totalDelay.toFixed(2)}s`;
+          wordEl.appendChild(span);
+          totalDelay += 0.055;
+        });
+      });
+
+      /* ================= 3. ПАРАЛЛАКС ТОЛЬКО ДЛЯ МЫШИ ================= */
+      const monogram = document.getElementById('monogram');
+      const names = document.getElementById('names');
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (finePointer && !reducedMotion) {
+        let rafId = null;
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        const animateParallax = () => {
+          currentX += (targetX - currentX) * 0.08;
+          currentY += (targetY - currentY) * 0.08;
+
+          monogram.style.transform =
+            `scale(1) rotate(-4deg) translate3d(${currentX * -7}px, ${currentY * -5}px, 0)`;
+          names.style.transform =
+            `translate3d(calc(-50% + ${currentX * 9}px), calc(-50% + ${currentY * 7}px), 0)`;
+
+          rafId = requestAnimationFrame(animateParallax);
+        };
+
+        // Запуск плавного параллакса только после появления монограммы
+        setTimeout(() => {
+          animateParallax();
+        }, 1500);
+      }
+
+      /* ================= 4. АНИМАЦИЯ ВТОРОГО ЭКРАНА ПРИ СКРОЛЛЕ ================= */
+      const invitationCard = document.getElementById('invitationCard');
+      if ('IntersectionObserver' in window && invitationCard) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              invitationCard.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+
+        observer.observe(invitationCard);
+      } else if (invitationCard) {
+        invitationCard.classList.add('visible');
+      }
+
+      /* ================= 5. КОРРЕКТНЫЙ ПЕРЕСЧЁТ ВЫСОТЫ ПРИ ПОВОРОТЕ ЭКРАНА ================= */
+      const setVh = () => {
+        document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+      };
+      setVh();
+      window.addEventListener('resize', setVh, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(setVh, 150), { passive: true });
     });
   </script>
 </body>
