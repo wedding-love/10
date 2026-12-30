@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1a1918" />
-  <title>Владимир & Ксения — 20.12.2026</title>
+  <meta name="theme-color" content="#f2ece3" />
+  <title>Save The Date — 19 | 06 | 27</title>
 
-  <!-- Шрифты: Cormorant Garamond (как на фото) + Montserrat для даты и цитаты -->
+  <!-- Шрифты: Cormorant Garamond (SAVE / DATE / дата) + Great Vibes (The) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 
   <style>
     *,
@@ -21,32 +21,25 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: #141312;
-    }
-
-    body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #ffffff;
-      /* Важно: фон body прозрачный/темный, но НЕ перекрывает fixed-видео */
-      background-color: transparent;
-      overflow-x: hidden;
-      min-height: 100vh;
-      min-height: 100svh;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ebe4da;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ================= ВИДЕОФОН (ИСПРАВЛЕННЫЙ СЛОЙ) ================= */
+    /* ================= ВИДЕОФОН (ОРИГИНАЛЬНЫЕ ЦВЕТА, БЕЗ ЗАТЕМНЕНИЯ) ================= */
     .video-background {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
-      height: 100svh;
-      z-index: 1; /* Положительный z-index, чтобы точно быть над фоном html */
+      height: 100dvh;
+      z-index: 1;
       overflow: hidden;
-      background: #2b2926;
+      background: #ebe4da;
       pointer-events: none;
     }
 
@@ -57,94 +50,87 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      /* Эстетика ч/б референса + затемнение для белого текста */
-      filter: grayscale(88%) contrast(1.08) brightness(0.64);
+      /* Оригинальное видео без затемнения и фильтров */
+      filter: none;
       opacity: 0;
-      transition: opacity 1.4s ease;
+      transition: opacity 1.1s ease;
     }
 
     .video-background video.loaded {
       opacity: 1;
     }
 
-    /* Мягкое затемнение и виньетка как на фото */
-    .video-overlay {
+    /* ================= ДЕЛИКАТНЫЕ РАСТИТЕЛЬНЫЕ ВЕТОЧКИ ПО УГЛАМ ================= */
+    .botanical {
       position: fixed;
-      inset: 0;
       z-index: 2;
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(15, 14, 13, 0.55) 0%,
-          rgba(15, 14, 13, 0.18) 35%,
-          rgba(15, 14, 13, 0.22) 65%,
-          rgba(15, 14, 13, 0.68) 100%
-        ),
-        radial-gradient(
-          circle at center,
-          transparent 35%,
-          rgba(10, 10, 10, 0.45) 100%
-        );
       pointer-events: none;
+      color: #8b7b6d;
+      opacity: 0.24;
+      width: clamp(120px, 24vw, 280px);
+      height: auto;
     }
 
-    /* ================= ОСНОВНОЙ ЭКРАН ================= */
-    .hero {
+    .botanical--top-left {
+      top: 0;
+      left: 0;
+    }
+
+    .botanical--bottom-right {
+      right: 0;
+      bottom: 0;
+      transform: rotate(180deg);
+    }
+
+    /* ================= ОСНОВНОЙ КОНТЕНТ (ОДИН ЭКРАН) ================= */
+    .screen {
       position: relative;
       z-index: 3;
       width: 100%;
       height: 100vh;
-      height: 100svh;
-      min-height: 540px;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding-top: calc(clamp(36px, 8vh, 90px) + env(safe-area-inset-top, 0px));
-      padding-bottom: calc(clamp(28px, 6vh, 64px) + env(safe-area-inset-bottom, 0px));
-      padding-left: max(20px, env(safe-area-inset-left, 0px));
-      padding-right: max(20px, env(safe-area-inset-right, 0px));
-      max-width: 1300px;
-      margin: 0 auto;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: calc(clamp(20px, 5vh, 56px) + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(clamp(20px, 5vh, 56px) + env(safe-area-inset-bottom, 0px));
+      padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px));
     }
 
-    /* Верхний блок: имена + дата */
-    .header-block {
-      width: 100%;
+    /* ================= БЛОК SAVE The DATE ================= */
+    .save-block {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
+      color: #63554a;
+      text-shadow:
+        0 0 18px rgba(255, 251, 245, 0.88),
+        0 0 5px rgba(255, 251, 245, 0.65);
+      user-select: none;
+      margin-bottom: clamp(28px, 7vh, 78px);
     }
 
-    /* Имена как на фото: тонкий антиквенный шрифт, заглавные */
-    .names {
+    .save-word,
+    .date-word {
+      display: inline-flex;
+      justify-content: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(34px, min(7.2vw, 8.8vh), 92px);
-      line-height: 0.98;
-      letter-spacing: 0.04em;
+      font-size: clamp(48px, min(15vw, 15.5vh), 136px);
+      line-height: 0.95;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.35);
-      width: 100%;
+      color: #63554a;
     }
 
-    .names-line {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: nowrap;
-      gap: clamp(8px, 1.4vw, 20px);
-    }
-
-    .names .word {
-      display: inline-flex;
-      overflow: hidden;
-      padding-bottom: 0.06em;
-    }
-
-    .names .letter {
+    .letter {
       display: inline-block;
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(26px);
       filter: blur(6px);
       transition:
         opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
@@ -152,451 +138,232 @@
         filter 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .loaded .names .letter {
+    .loaded .letter {
       opacity: 1;
       transform: translateY(0);
       filter: blur(0);
     }
 
-    .names .amp {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 300;
-      font-size: 0.62em;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 1s ease 0.65s, transform 1s ease 0.65s;
-    }
-
-    .loaded .names .amp {
-      opacity: 0.92;
-      transform: translateY(0);
-    }
-
-    /* Дата справа под именами, как на референсе */
-    .date-row {
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      margin-top: clamp(8px, 1.8vh, 20px);
-    }
-
-    .date {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(16px, min(2.5vw, 2.8vh), 28px);
+    /* Каллиграфическое "The" между SAVE и DATE */
+    .the-word {
+      font-family: 'Great Vibes', cursive;
       font-weight: 400;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+      font-size: clamp(64px, min(19.5vw, 20vh), 175px);
+      line-height: 0.72;
+      color: #5b4d42;
+      margin-top: -0.06em;
+      margin-bottom: -0.12em;
+      padding: 0 0.15em;
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1.1s ease 0.8s, transform 1.1s ease 0.8s;
+      transform: scale(0.84) rotate(-3deg);
+      filter: blur(6px);
+      transition:
+        opacity 1.3s ease 0.45s,
+        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s,
+        filter 1.3s ease 0.45s;
+      text-shadow:
+        0 0 18px rgba(255, 251, 245, 0.9),
+        0 0 6px rgba(255, 251, 245, 0.7);
     }
 
-    .loaded .date {
+    .loaded .the-word {
       opacity: 1;
-      transform: translateY(0);
+      transform: scale(1) rotate(-3deg);
+      filter: blur(0);
     }
 
-    /* Центральная часть свободна, чтобы были видны пара/видео */
-    .center-spacer {
-      flex: 1 1 auto;
-    }
-
-    /* Нижний блок: плеер + цитата */
-    .footer-block {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: clamp(16px, 3vh, 28px);
-    }
-
-    /* Цитата внизу справа, как на фото */
-    .quote {
-      max-width: 440px;
-      text-align: right;
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(12px, min(1.55vw, 1.9vh), 17px);
-      font-weight: 400;
-      line-height: 1.48;
-      letter-spacing: 0.02em;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1.2s ease 1.1s, transform 1.2s ease 1.1s;
-    }
-
-    .loaded .quote {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ================= МУЗЫКАЛЬНЫЙ ПЛЕЕР В ТЕМУ ================= */
-    .music-player {
+    /* ================= ДАТА: 19 | 06 | 27 (19 июня 2027) ================= */
+    .date-display {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 9px 16px 9px 11px;
-      border-radius: 999px;
-      background: rgba(20, 18, 17, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #ffffff;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.35s ease, border-color 0.35s ease, transform 0.25s ease;
+      justify-content: center;
+      gap: clamp(10px, 2vw, 22px);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(30px, min(8.2vw, 8.2vh), 68px);
+      letter-spacing: 0.14em;
+      color: #6d5f53;
+      margin-bottom: clamp(28px, 6vh, 62px);
       opacity: 0;
-      transform: translateY(14px) scale(0.96);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transform: translateY(16px);
+      transition: opacity 1.1s ease 0.75s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s;
+      text-shadow:
+        0 0 16px rgba(255, 251, 245, 0.9),
+        0 0 5px rgba(255, 251, 245, 0.7);
     }
 
-    .loaded .music-player {
+    .loaded .date-display {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
+    }
+
+    .date-sep {
+      font-weight: 300;
+      color: rgba(109, 95, 83, 0.55);
+      transform: translateY(-0.04em);
+    }
+
+    /* ================= КНОПКА МУЗЫКИ КАК НА ФОТО ================= */
+    .music-btn {
+      appearance: none;
+      background: rgba(255, 251, 245, 0.22);
+      border: 1px solid rgba(107, 93, 82, 0.62);
+      color: #63554a;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(14px, 1.9vw, 19px);
+      letter-spacing: 0.08em;
+      padding: clamp(10px, 1.6vh, 15px) clamp(24px, 4.5vw, 44px);
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       transition:
-        opacity 1s ease 0.95s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.95s,
-        background 0.3s ease,
-        border-color 0.3s ease;
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        transform 0.25s ease,
+        box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(14px);
+      box-shadow: 0 0 20px rgba(255, 251, 245, 0.45);
     }
 
-    .music-player:hover {
-      background: rgba(35, 31, 28, 0.65);
-      border-color: rgba(255, 255, 255, 0.55);
+    .loaded .music-btn {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 1s ease 1s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 1s,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease;
     }
 
-    .music-player:active {
+    .music-btn:hover {
+      background: rgba(255, 251, 245, 0.46);
+      border-color: rgba(99, 85, 74, 0.88);
+      box-shadow: 0 0 26px rgba(255, 251, 245, 0.7);
+    }
+
+    .music-btn:active {
       transform: scale(0.97);
     }
 
-    .music-player.playing {
-      border-color: rgba(255, 255, 255, 0.65);
-      background: rgba(35, 31, 28, 0.62);
+    .music-btn.playing {
+      background: rgba(255, 251, 245, 0.52);
+      border-color: rgba(91, 77, 66, 0.85);
+      color: #4f4238;
+      animation: softGlow 2.4s ease-in-out infinite;
     }
 
-    /* Круглая кнопка Play/Pause */
-    .play-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      color: #1a1817;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .play-btn svg {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-    }
-
-    .music-player.playing .icon-play {
-      display: none;
-    }
-
-    .music-player:not(.playing) .icon-pause {
-      display: none;
-    }
-
-    /* Эквалайзер */
-    .equalizer {
-      display: flex;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 14px;
-      width: 16px;
-    }
-
-    .equalizer span {
-      display: block;
-      width: 2.5px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 2px;
-      transition: height 0.25s ease;
-    }
-
-    .music-player.playing .equalizer span {
-      animation: eqBar 0.9s ease-in-out infinite;
-    }
-
-    .music-player.playing .equalizer span:nth-child(2) {
-      animation-delay: 0.2s;
-    }
-
-    .music-player.playing .equalizer span:nth-child(3) {
-      animation-delay: 0.45s;
-    }
-
-    .music-player.playing .equalizer span:nth-child(4) {
-      animation-delay: 0.1s;
-    }
-
-    @keyframes eqBar {
-      0%, 100% { height: 4px; }
-      50% { height: 14px; }
-    }
-
-    .music-info {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      line-height: 1.2;
-    }
-
-    .music-title {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.92);
-      font-weight: 500;
-    }
-
-    .music-subtitle {
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.65);
-      margin-top: 2px;
-    }
-
-    /* Подсказка пролистать вниз (очень деликатная) */
-    .scroll-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: color 0.3s ease, opacity 0.3s ease;
-      opacity: 0;
-    }
-
-    .loaded .scroll-hint {
-      opacity: 0.85;
-      transition: opacity 1.2s ease 1.4s, color 0.3s ease;
-    }
-
-    .scroll-hint:hover {
-      color: #ffffff;
-    }
-
-    .scroll-hint svg {
-      width: 14px;
-      height: 14px;
-      stroke: currentColor;
-      stroke-width: 1.7;
-      fill: none;
-      animation: gentleBounce 1.9s infinite ease-in-out;
-    }
-
-    @keyframes gentleBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* ================= ВТОРОЙ ЭКРАН ПРИ ПРОКРУТКЕ ================= */
-    .invitation {
-      position: relative;
-      z-index: 3;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 20px;
-    }
-
-    .invitation-card {
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px);
-      background: rgba(20, 18, 17, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 4px;
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .invitation-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .invitation-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-      font-size: clamp(32px, 6vw, 52px);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .invitation-card p {
-      font-size: clamp(13px, 1.6vw, 15px);
-      line-height: 1.85;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.85);
+    @keyframes softGlow {
+      0%, 100% {
+        box-shadow: 0 0 16px rgba(255, 251, 245, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(255, 251, 245, 0.85);
+      }
     }
 
     /* ================= АДАПТАЦИЯ ================= */
-    @media (max-width: 900px) {
-      .names {
-        font-size: clamp(32px, min(8vw, 8.4vh), 70px);
-      }
-      .quote {
-        max-width: 340px;
-      }
-    }
-
     @media (max-width: 600px) {
-      .hero {
-        padding-top: calc(28px + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      .save-block {
+        margin-bottom: clamp(24px, 6vh, 50px);
       }
-      .names {
-        font-size: clamp(27px, 9vw, 52px);
+      .save-word,
+      .date-word {
+        font-size: clamp(44px, 14.8vw, 84px);
       }
-      .date {
-        font-size: clamp(15px, 4vw, 20px);
+      .the-word {
+        font-size: clamp(60px, 19.2vw, 105px);
       }
-      .quote {
-        font-size: clamp(11.5px, 3.2vw, 14px);
-        max-width: 280px;
-      }
-      .music-player {
-        padding: 7px 13px 7px 8px;
-        gap: 9px;
-      }
-      .play-btn {
-        width: 30px;
-        height: 30px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .names {
-        font-size: clamp(22px, 8.4vw, 36px);
-        letter-spacing: 0.02em;
-      }
-      .quote {
-        font-size: 11px;
+      .date-display {
+        font-size: clamp(28px, 8.2vw, 44px);
       }
     }
 
     /* Альбомная ориентация телефонов */
-    @media (max-height: 500px) and (orientation: landscape) {
-      .hero {
-        padding-top: calc(14px + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    @media (max-height: 520px) and (orientation: landscape) {
+      .save-block {
+        margin-bottom: 14px;
       }
-      .names {
-        font-size: clamp(22px, min(5vw, 9.5vh), 38px);
+      .save-word,
+      .date-word {
+        font-size: clamp(30px, min(9vw, 15vh), 58px);
       }
-      .date-row {
-        margin-top: 4px;
+      .the-word {
+        font-size: clamp(42px, min(12vw, 20vh), 74px);
       }
-      .date {
-        font-size: 14px;
+      .date-display {
+        font-size: clamp(20px, 6vh, 30px);
+        margin-bottom: 14px;
       }
-      .footer-block {
-        flex-direction: row;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 16px;
+      .music-btn {
+        padding: 7px 22px;
+        font-size: 13px;
       }
-      .quote {
-        font-size: 11px;
-        max-width: 300px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Видеофон -->
+  <!-- Оригинальный видеофон без затемнения -->
   <div class="video-background">
     <video id="bgVideo" autoplay loop muted playsinline webkit-playsinline preload="auto">
       <source src="6e0952abc155ccedc9cc3f91d186ee2a.mp4" type="video/mp4" />
     </video>
   </div>
-  <div class="video-overlay"></div>
 
-  <!-- Первый экран -->
-  <section class="hero">
-    <div class="header-block">
-      <h1 class="names" id="names" aria-label="Владимир и Ксения">
-        <div class="names-line">
-          <span class="word" data-word="ВЛАДИМИР"></span>
-          <span class="amp">&amp;</span>
-        </div>
-        <div class="names-line">
-          <span class="word" data-word="КСЕНИЯ"></span>
-        </div>
-      </h1>
+  <!-- Едва заметные растительные веточки как на референсе -->
+  <svg class="botanical botanical--top-left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+    <path d="M-10 10 C 40 35, 85 75, 130 150" />
+    <path d="M30 28 C 25 45, 35 58, 48 62 C 45 48, 42 38, 30 28 Z" />
+    <path d="M58 48 C 55 66, 68 80, 82 82 C 78 67, 72 56, 58 48 Z" />
+    <path d="M86 76 C 86 94, 100 108, 114 109 C 109 94, 100 84, 86 76 Z" />
+    <path d="M36 42 C 52 40, 65 46, 74 58 C 58 56, 46 50, 36 42 Z" />
+    <path d="M68 68 C 84 66, 98 72, 108 84 C 92 82, 78 76, 68 68 Z" />
+  </svg>
 
-      <div class="date-row">
-        <div class="date">20.12.2026</div>
-      </div>
+  <svg class="botanical botanical--bottom-right" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+    <path d="M-10 10 C 40 35, 85 75, 130 150" />
+    <path d="M30 28 C 25 45, 35 58, 48 62 C 45 48, 42 38, 30 28 Z" />
+    <path d="M58 48 C 55 66, 68 80, 82 82 C 78 67, 72 56, 58 48 Z" />
+    <path d="M86 76 C 86 94, 100 108, 114 109 C 109 94, 100 84, 86 76 Z" />
+    <path d="M36 42 C 52 40, 65 46, 74 58 C 58 56, 46 50, 36 42 Z" />
+    <path d="M68 68 C 84 66, 98 72, 108 84 C 92 82, 78 76, 68 68 Z" />
+  </svg>
+
+  <!-- Единый экран -->
+  <main class="screen">
+    <div class="save-block" aria-label="Save The Date">
+      <div class="save-word" id="saveWord" data-word="SAVE"></div>
+      <div class="the-word">The</div>
+      <div class="date-word" id="dateWord" data-word="DATE"></div>
     </div>
 
-    <div class="center-spacer"></div>
-
-    <div class="footer-block">
-      <!-- Музыкальный плеер -->
-      <div class="music-player" id="musicPlayer" role="button" tabindex="0" aria-label="Включить или выключить музыку">
-        <div class="play-btn">
-          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </div>
-        <div class="equalizer" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-        <div class="music-info">
-          <span class="music-title" id="musicTitle">Наша мелодия</span>
-          <span class="music-subtitle" id="musicSubtitle">Нажмите, чтобы включить</span>
-        </div>
-      </div>
-
-      <!-- Цитата как на фото -->
-      <p class="quote">
-        Не существует шести или семи<br />
-        чудес в мире. Есть только одно:<br />
-        это любовь.
-      </p>
-
-      <a href="#invitation" class="scroll-hint" aria-label="Листайте вниз">
-        <span>Листайте вниз</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </a>
+    <div class="date-display" aria-label="19 июня 2027">
+      <span>19</span>
+      <span class="date-sep">|</span>
+      <span>06</span>
+      <span class="date-sep">|</span>
+      <span>27</span>
     </div>
-  </section>
 
-  <!-- Второй экран -->
-  <section class="invitation" id="invitation">
-    <div class="invitation-card" id="invitationCard">
-      <h2>Владимир &amp; Ксения</h2>
-      <p>
-        С радостью приглашаем вас разделить с нами<br />
-        самый тёплый и важный день нашей жизни
-      </p>
-      <p style="margin-top:18px; letter-spacing:0.2em;">20 · 12 · 2026</p>
-    </div>
-  </section>
+    <button type="button" class="music-btn" id="musicBtn" aria-pressed="false">
+      Включить музыку
+    </button>
+  </main>
 
-  <!-- Аудиофайл: положите рядом music.mp3 (или укажите свой путь/URL) -->
-  <audio id="bgMusic" loop preload="auto">
+  <!-- Ваш аудиофайл (положите рядом music.mp3) -->
+  <audio id="bgAudio" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
 
@@ -605,7 +372,7 @@
       const video = document.getElementById('bgVideo');
       const body = document.body;
 
-      /* ================= 1. ГАРАНТИРОВАННЫЙ ЗАПУСК ВИДЕО ================= */
+      /* ================= 1. ЗАПУСК ОРИГИНАЛЬНОГО ВИДЕО ================= */
       const startVideo = () => {
         video.muted = true;
         video.defaultMuted = true;
@@ -615,19 +382,17 @@
 
         const p = video.play();
         if (p !== undefined) {
-          p.then(() => {
-            video.classList.add('loaded');
-          }).catch(() => {
-            video.classList.add('loaded');
-            // Если браузер заблокировал автоплей — запускаем при первом касании
-            const unlock = () => {
-              video.play().catch(() => {});
-              document.removeEventListener('touchstart', unlock);
-              document.removeEventListener('click', unlock);
-            };
-            document.addEventListener('touchstart', unlock, { passive: true });
-            document.addEventListener('click', unlock, { passive: true });
-          });
+          p.then(() => video.classList.add('loaded'))
+           .catch(() => {
+             video.classList.add('loaded');
+             const unlockVideo = () => {
+               video.play().catch(() => {});
+               document.removeEventListener('touchstart', unlockVideo);
+               document.removeEventListener('click', unlockVideo);
+             };
+             document.addEventListener('touchstart', unlockVideo, { passive: true });
+             document.addEventListener('click', unlockVideo, { passive: true });
+           });
         } else {
           video.classList.add('loaded');
         }
@@ -637,68 +402,68 @@
         setTimeout(() => {
           startVideo();
           body.classList.add('loaded');
-        }, 60);
+        }, 50);
       } else {
         video.addEventListener('loadeddata', () => {
           setTimeout(() => {
             startVideo();
             body.classList.add('loaded');
-          }, 60);
+          }, 50);
         }, { once: true });
 
-        // Страховка, если видео не загрузилось мгновенно
         setTimeout(() => {
           startVideo();
           body.classList.add('loaded');
         }, 900);
       }
 
-      /* ================= 2. ПОБУКВЕННАЯ АНИМАЦИЯ ИМЁН ================= */
-      const words = document.querySelectorAll('.word');
-      let delay = 0.25;
+      /* ================= 2. ПОБУКВЕННАЯ АНИМАЦИЯ SAVE / DATE ================= */
+      const splitLetters = (elementId, startDelay, step) => {
+        const el = document.getElementById(elementId);
+        if (!el) return startDelay;
+        const text = el.getAttribute('data-word') || '';
+        let currentDelay = startDelay;
 
-      words.forEach((wordEl) => {
-        const text = wordEl.getAttribute('data-word') || '';
-        [...text].forEach((char) => {
+        [...text].forEach((ch) => {
           const span = document.createElement('span');
           span.className = 'letter';
-          span.textContent = char;
-          span.style.transitionDelay = `${delay.toFixed(2)}s`;
-          wordEl.appendChild(span);
-          delay += 0.06;
+          span.textContent = ch;
+          span.style.transitionDelay = `${currentDelay.toFixed(2)}s`;
+          el.appendChild(span);
+          currentDelay += step;
         });
-      });
 
-      /* ================= 3. МУЗЫКАЛЬНЫЙ ПЛЕЕР ================= */
-      const player = document.getElementById('musicPlayer');
-      const audio = document.getElementById('bgMusic');
-      const musicSubtitle = document.getElementById('musicSubtitle');
+        return currentDelay;
+      };
+
+      const afterSave = splitLetters('saveWord', 0.2, 0.08);
+      splitLetters('dateWord', afterSave + 0.25, 0.08);
+
+      /* ================= 3. КНОПКА «ВКЛЮЧИТЬ МУЗЫКУ» ================= */
+      const musicBtn = document.getElementById('musicBtn');
+      const audio = document.getElementById('bgAudio');
+
       let isPlaying = false;
       let audioCtx = null;
       let synthTimer = null;
-      let usingSynth = false;
 
-      // Мягкая синтезированная мелодия (если music.mp3 ещё не добавлен)
-      const playGentleSynth = () => {
+      const startSynthFallback = () => {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        usingSynth = true;
-        // Нежная последовательность нот (арпеджио в ля миноре / фа мажоре)
         const notes = [
-          440.00, 523.25, 659.25, 523.25,
-          349.23, 440.00, 523.25, 440.00,
-          392.00, 493.88, 587.33, 493.88,
-          329.63, 392.00, 493.88, 392.00
+          329.63, 392.00, 493.88, 587.33,
+          493.88, 392.00, 440.00, 523.25,
+          659.25, 523.25, 440.00, 349.23
         ];
-        let step = 0;
+        let idx = 0;
 
         const playNote = () => {
-          if (!isPlaying || !usingSynth) return;
-          const freq = notes[step % notes.length];
+          if (!isPlaying) return;
           const now = audioCtx.currentTime;
+          const freq = notes[idx % notes.length];
 
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -706,25 +471,24 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now);
 
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0007, now + 1.35);
 
           osc.connect(gain);
           gain.connect(audioCtx.destination);
 
           osc.start(now);
-          osc.stop(now + 1.2);
+          osc.stop(now + 1.4);
 
-          step++;
+          idx++;
         };
 
         playNote();
-        synthTimer = setInterval(playNote, 480);
+        synthTimer = setInterval(playNote, 520);
       };
 
-      const stopSynth = () => {
-        usingSynth = false;
+      const stopSynthFallback = () => {
         if (synthTimer) {
           clearInterval(synthTimer);
           synthTimer = null;
@@ -732,66 +496,35 @@
       };
 
       const toggleMusic = () => {
-        if (isPlaying) {
-          // Выключаем
-          audio.pause();
-          stopSynth();
-          isPlaying = false;
-          player.classList.remove('playing');
-          musicSubtitle.textContent = 'Нажмите, чтобы включить';
-        } else {
-          // Включаем: пробуем audio (music.mp3), если не удалось — включаем synth
+        if (!isPlaying) {
           isPlaying = true;
-          player.classList.add('playing');
-          musicSubtitle.textContent = 'Звучит сейчас';
+          musicBtn.classList.add('playing');
+          musicBtn.textContent = 'Выключить музыку';
+          musicBtn.setAttribute('aria-pressed', 'true');
 
           const playPromise = audio.play();
           if (playPromise !== undefined) {
-            playPromise.then(() => {
-              stopSynth();
-              musicSubtitle.textContent = 'Любимая композиция';
-            }).catch(() => {
-              playGentleSynth();
-              musicSubtitle.textContent = 'Романтичная мелодия';
+            playPromise.catch(() => {
+              startSynthFallback();
             });
           } else {
-            playGentleSynth();
-            musicSubtitle.textContent = 'Романтичная мелодия';
+            startSynthFallback();
           }
+        } else {
+          isPlaying = false;
+          audio.pause();
+          stopSynthFallback();
+          musicBtn.classList.remove('playing');
+          musicBtn.textContent = 'Включить музыку';
+          musicBtn.setAttribute('aria-pressed', 'false');
         }
       };
 
-      player.addEventListener('click', toggleMusic);
-      player.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleMusic();
-        }
-      });
+      musicBtn.addEventListener('click', toggleMusic);
 
-      // Если audio-файл отсутствует, не даём ошибке сломать плеер
       audio.addEventListener('error', () => {
-        if (isPlaying) {
-          playGentleSynth();
-          musicSubtitle.textContent = 'Романтичная мелодия';
-        }
+        if (isPlaying) startSynthFallback();
       }, { once: true });
-
-      /* ================= 4. ПОЯВЛЕНИЕ КАРТОЧКИ ПРИ ПРОКРУТКЕ ================= */
-      const invitationCard = document.getElementById('invitationCard');
-      if ('IntersectionObserver' in window && invitationCard) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              invitationCard.classList.add('visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.2 });
-        obs.observe(invitationCard);
-      } else if (invitationCard) {
-        invitationCard.classList.add('visible');
-      }
     });
   </script>
 </body>
