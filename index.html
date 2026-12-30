@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f2ece3" />
-  <title>Владимир and Ксения</title>
+  <title>Владимир и Ксения</title>
 
-  <!-- Cormorant Garamond (имена) + Mrs Saint Delafield (and) + Montserrat (второй блок) -->
+  <!-- Единый шрифт Montserrat для всей страницы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 
   <style>
     *,
@@ -32,7 +32,7 @@
       min-height: 100dvh;
       overflow-x: hidden;
       background-color: transparent;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #1f1d1b;
       -webkit-font-smoothing: antialiased;
     }
@@ -59,7 +59,7 @@
       object-position: center;
       filter: none;
       opacity: 0;
-      transition: opacity 1.6s ease;
+      transition: opacity 1.8s ease;
     }
 
     .video-background video.loaded {
@@ -100,10 +100,10 @@
     .name-word {
       display: inline-flex;
       justify-content: center;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(44px, min(13.2vw, 14vh), 126px);
-      line-height: 1.04;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: clamp(32px, min(10.5vw, 11.5vh), 96px);
+      line-height: 1.08;
       text-transform: uppercase;
       color: #1f1d1b;
       letter-spacing: 0.3em;
@@ -113,8 +113,8 @@
     }
 
     .loaded .name-word {
-      letter-spacing: 0.1em;
-      padding-left: 0.1em;
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
     }
 
     .name-word .letter-wrap {
@@ -129,8 +129,8 @@
       transform-origin: center bottom;
       transform: translateY(42%) rotateX(-88deg) scale(0.86);
       transition:
-        opacity 1.4s ease,
-        transform 1.9s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 1.5s ease,
+        transform 2s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity;
     }
 
@@ -145,14 +145,14 @@
       align-items: center;
       justify-content: center;
       width: min(86vw, 650px);
-      margin-top: clamp(0px, 0.4vh, 8px);
-      margin-bottom: clamp(2px, 0.8vh, 10px);
+      margin-top: clamp(2px, 0.6vh, 10px);
+      margin-bottom: clamp(4px, 1vh, 12px);
       gap: clamp(2px, 0.6vw, 10px);
     }
 
     .swash {
       flex: 1 1 auto;
-      height: clamp(14px, 2.4vw, 26px);
+      height: clamp(12px, 2vw, 22px);
       overflow: visible;
       color: #1f1d1b;
     }
@@ -164,7 +164,7 @@
       stroke-linecap: round;
       stroke-dasharray: 260;
       stroke-dashoffset: 260;
-      transition: stroke-dashoffset 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.1s;
+      transition: stroke-dashoffset 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.1s;
     }
 
     .loaded .swash path {
@@ -178,27 +178,29 @@
     .and-mask {
       display: inline-block;
       overflow: hidden;
-      padding: 0.12em 0.1em 0.02em;
-      margin: -0.12em -0.1em -0.02em;
+      padding: 0.1em 0.12em;
+      margin: -0.1em -0.12em;
     }
 
     .and-text {
       display: inline-block;
-      font-family: 'Mrs Saint Delafield', cursive;
-      font-weight: 400;
-      font-size: clamp(56px, min(14.8vw, 15.8vh), 146px);
-      line-height: 0.72;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(24px, min(6.4vw, 7vh), 54px);
+      line-height: 1;
+      letter-spacing: 0.08em;
       color: #1f1d1b;
-      transform: translateY(115%) rotate(-6deg);
+      transform: translateY(115%);
       transform-origin: center bottom;
       opacity: 0;
       transition:
-        transform 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s,
-        opacity 1.4s ease 0.85s;
+        transform 2s cubic-bezier(0.16, 1, 0.3, 1) 0.85s,
+        opacity 1.5s ease 0.85s;
     }
 
     .loaded .and-text {
-      transform: translateY(-0.06em) rotate(0deg);
+      transform: translateY(0);
       opacity: 1;
     }
 
@@ -215,10 +217,11 @@
     }
 
     .scroll-text {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(14px, 1.5vw, 17px);
-      letter-spacing: 0.18em;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 1.15vw, 14px);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 1.8s ease 2.1s, transform 1.8s ease 2.1s;
@@ -246,17 +249,17 @@
 
     .scroll-line {
       display: block;
-      width: 1px;
+      width: 0.5px;
       height: 100%;
       background-color: #1f1d1b;
       transform: scaleY(0);
       transform-origin: top center;
-      transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1) 2.3s;
+      transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1) 2.3s;
     }
 
     .loaded .scroll-line {
       transform: scaleY(1);
-      animation: ultraThinLinePulse 2.8s ease-in-out 4.5s infinite;
+      animation: ultraThinLinePulse 2.8s ease-in-out 4.8s infinite;
     }
 
     @keyframes ultraThinLinePulse {
@@ -270,32 +273,32 @@
       }
     }
 
-    /* ================= ВТОРОЙ БЛОК (ПО ФОТО, БЕЗ ЛИШНЕГО МЕСТА) ================= */
+    /* ================= ВТОРОЙ БЛОК (БЕЗ БЕЛОЙ ОБВОДКИ И ПОДЛОЖКИ) ================= */
     .invitation-section {
       position: relative;
       z-index: 3;
       width: 100%;
       display: flex;
       justify-content: center;
-      padding: clamp(24px, 5vh, 60px) 18px calc(clamp(28px, 6vh, 70px) + env(safe-area-inset-bottom, 0px));
+      padding: clamp(24px, 5vh, 60px) 18px calc(clamp(32px, 7vh, 80px) + env(safe-area-inset-bottom, 0px));
     }
 
     .invitation-card {
       width: 100%;
       max-width: 560px;
-      background: rgba(255, 252, 248, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: clamp(28px, 6vw, 48px) clamp(22px, 5.5vw, 46px);
-      color: #2b2724;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: 0;
+      color: #1f1d1b;
       font-family: 'Montserrat', sans-serif;
-      border-radius: 2px;
-      box-shadow: 0 12px 36px rgba(40, 32, 26, 0.08);
       opacity: 0;
       transform: translateY(32px);
       transition:
-        opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 2.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .invitation-card.visible {
@@ -303,17 +306,17 @@
       transform: translateY(0);
     }
 
-    /* Заголовок «ДОРОГИЕ РОДНЫЕ !» как на фото */
+    /* Заголовок «ДОРОГИЕ РОДНЫЕ !» */
     .invitation-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
-      font-size: clamp(22px, 4.4vw, 34px);
-      letter-spacing: 0.04em;
+      font-size: clamp(20px, 3.8vw, 30px);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       text-align: center;
-      color: #262321;
+      color: #1f1d1b;
       margin-bottom: clamp(20px, 4vh, 32px);
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .invitation-title .t-char {
@@ -321,8 +324,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 1.3s ease,
-        transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 1.4s ease,
+        transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .invitation-card.visible .invitation-title .t-char {
@@ -342,16 +345,16 @@
       flex: 1 1 auto;
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      font-size: clamp(12.5px, 1.55vw, 15px);
-      line-height: 1.58;
-      letter-spacing: 0.01em;
-      color: #3a3531;
+      font-size: clamp(12px, 1.4vw, 14.5px);
+      line-height: 1.62;
+      letter-spacing: 0.015em;
+      color: #1f1d1b;
       text-align: left;
       opacity: 0;
       transform: translateX(-18px);
       transition:
-        opacity 1.8s ease 0.45s,
-        transform 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+        opacity 1.9s ease 0.45s,
+        transform 2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
     }
 
     .invitation-card.visible .invitation-text {
@@ -367,9 +370,9 @@
       align-items: center;
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
-      font-size: clamp(24px, 4.2vw, 34px);
+      font-size: clamp(24px, 4vw, 34px);
       line-height: 1;
-      color: #262321;
+      color: #1f1d1b;
       letter-spacing: 0.04em;
     }
 
@@ -378,8 +381,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 1.4s ease,
-        transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 1.5s ease,
+        transform 1.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .invitation-card.visible .date-num {
@@ -388,13 +391,13 @@
     }
 
     .date-line {
-      width: clamp(38px, 6vw, 54px);
+      width: clamp(36px, 5.5vw, 50px);
       height: 1px;
-      background-color: rgba(38, 35, 33, 0.55);
+      background-color: rgba(31, 29, 27, 0.55);
       margin: 6px 0;
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 1.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .invitation-card.visible .date-line {
@@ -404,10 +407,10 @@
     /* ================= АДАПТАЦИЯ ================= */
     @media (max-width: 600px) {
       .name-word {
-        font-size: clamp(38px, 12.6vw, 76px);
+        font-size: clamp(26px, 9.8vw, 58px);
       }
       .and-text {
-        font-size: clamp(52px, 14.2vw, 86px);
+        font-size: clamp(20px, 5.8vw, 36px);
       }
       .invitation-body {
         gap: 16px;
@@ -416,25 +419,22 @@
 
     @media (max-width: 380px) {
       .name-word {
-        font-size: clamp(30px, 10.8vw, 44px);
+        font-size: clamp(22px, 8.8vw, 36px);
       }
       .and-text {
-        font-size: clamp(42px, 12vw, 56px);
-      }
-      .invitation-card {
-        padding: 22px 18px;
+        font-size: clamp(18px, 5.2vw, 28px);
       }
       .invitation-title {
-        font-size: 20px;
+        font-size: 18px;
       }
       .invitation-text {
-        font-size: 11.5px;
+        font-size: 11px;
       }
       .invitation-date {
         font-size: 22px;
       }
       .date-line {
-        width: 32px;
+        width: 30px;
       }
     }
 
@@ -445,13 +445,13 @@
         justify-content: space-between;
       }
       .name-word {
-        font-size: clamp(26px, min(7.5vw, 13.5vh), 52px);
+        font-size: clamp(20px, min(6vw, 11vh), 42px);
       }
       .and-text {
-        font-size: clamp(34px, min(9.5vw, 17vh), 68px);
+        font-size: clamp(16px, min(4.5vw, 8vh), 28px);
       }
       .scroll-line-wrap {
-        height: 28px;
+        height: 26px;
       }
     }
 
@@ -472,20 +472,20 @@
     </video>
   </div>
 
-  <!-- Первый экран: только имена + «Листайте вниз» с тонкой линией -->
+  <!-- Первый экран: имена + «Листайте вниз» -->
   <main class="screen">
     <div class="names-block" aria-label="Владимир и Ксения">
       <div class="name-word" id="firstName" data-word="ВЛАДИМИР"></div>
 
       <div class="and-row" aria-hidden="true">
         <svg class="swash swash--left" viewBox="0 0 220 24" preserveAspectRatio="none">
-          <path d="M 218 14 C 140 10, 65 11, 2 15" />
+          <path d="M 218 12 C 140 11, 65 11, 2 12" />
         </svg>
         <span class="and-mask">
           <span class="and-text">and</span>
         </span>
         <svg class="swash swash--right" viewBox="0 0 220 24" preserveAspectRatio="none">
-          <path d="M 2 14 C 80 10, 155 11, 218 15" />
+          <path d="M 2 12 C 80 11, 155 11, 218 12" />
         </svg>
       </div>
 
@@ -500,7 +500,7 @@
     </a>
   </main>
 
-  <!-- Второй блок: «ДОРОГИЕ РОДНЫЕ !» + абзац + дата как на фото -->
+  <!-- Второй блок без белой подложки и рамки -->
   <section class="invitation-section" id="invitation">
     <div class="invitation-card" id="invitationCard">
       <h2 class="invitation-title" id="invitationTitle" data-title="ДОРОГИЕ РОДНЫЕ !"></h2>
@@ -592,7 +592,6 @@
         });
       };
 
-      // Более медленные задержки и шаг между буквами
       animateWordFromCenter('firstName', 0.25, 0.11);
       animateWordFromCenter('secondName', 0.55, 0.11);
 
